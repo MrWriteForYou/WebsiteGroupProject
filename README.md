@@ -18,7 +18,7 @@ Open index.html in any modern browser. No extensions or installations needed as 
 ```
 index.html          Home
 css/style.css       All styles
-assets/images/      SVG illustrations
+assets/images/      illustrations
 assets/pages/       segregation, awareness, schedule, contact
 ```
 
