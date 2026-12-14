@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" role="img">
+  <title>Grey residual bin with a diamond symbol</title>
+  <rect x="16" y="30" width="88" height="14" rx="4" fill="#1d2a22"/>
+  <rect x="46" y="22" width="28" height="10" rx="4" fill="#1d2a22"/>
+  <path d="M24 46h72l-7 94H31z" fill="#4a4f55"/>
+  <path d="M24 46h72l-1 12H25z" fill="#000" opacity=".15"/>
+  <rect x="44" y="76" width="32" height="32" fill="#fff" transform="rotate(45 60 92)"/>
+</svg>

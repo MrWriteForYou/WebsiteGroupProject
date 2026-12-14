@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waste segregation guide | GreenSort</title>
+  <meta name="description" content="A plain-language guide to sorting household waste, collection days, and environmental awareness for a community.">
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Skip link: lets keyboard users jump past the menu to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="">GreenSort</a>
+
+      <!-- CSS-only mobile menu: ticking this checkbox shows the nav on small screens. -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the navigation menu">
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">Menu</label>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="assets/pages/segregation.html">Sort your waste</a></li>
+        <li><a href="assets/pages/awareness.html">Learn</a></li>
+        <li><a href="assets/pages/schedule.html">Schedule</a></li>
+        <li><a href="assets/pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1 id="hero-title">Sort smart. Keep our barangay clean.</h1>
+          <p>GreenSort explains in plain steps how to separate household waste, when collection happens, and what to do with items that do not belong in the regular bin.</p>
+          <div class="button-row">
+            <a class="button" href="assets/pages/segregation.html">Learn how to sort</a>
+            <a class="button button--outline" href="assets/pages/schedule.html">See collection days</a>
+          </div>
+        </div>
+
+        <!-- Interactive picker (CSS only): choosing an item reveals which bin it goes in. -->
+        <div class="picker">
+          <fieldset>
+            <legend>Where does it go? Pick an item.</legend>
+            <ul class="choice-list">
+              <li class="choice"><input type="radio" name="item" id="item-peel"><label for="item-peel">Banana peel</label></li>
+              <li class="choice"><input type="radio" name="item" id="item-bottle"><label for="item-bottle">Plastic bottle</label></li>
+              <li class="choice"><input type="radio" name="item" id="item-wrapper"><label for="item-wrapper">Candy wrapper</label></li>
+              <li class="choice"><input type="radio" name="item" id="item-battery"><label for="item-battery">Used battery</label></li>
+            </ul>
+          </fieldset>
+          <div class="answer-area" aria-live="polite">
+            <p class="answer answer-default"><span>Your answer appears here.</span></p>
+            <div class="answer answer-bio"><img src="assets/images/bin-bio.svg" alt="Green bin with a leaf symbol"><p><strong>Biodegradable bin.</strong> Food scraps rot naturally and can become compost.</p></div>
+            <div class="answer answer-rec"><img src="assets/images/bin-recyclable.svg" alt="Blue bin with a circular arrow symbol"><p><strong>Recyclable bin.</strong> Empty it, rinse it, and let it dry first.</p></div>
+            <div class="answer answer-res"><img src="assets/images/bin-residual.svg" alt="Grey bin with a diamond symbol"><p><strong>Residual bin.</strong> Dirty or mixed plastic that cannot be recycled goes here.</p></div>
+            <div class="answer answer-spe"><img src="assets/images/bin-special.svg" alt="Red bin with a warning triangle"><p><strong>Special waste.</strong> Keep it out of the regular bin and bring it to a drop-off day.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-title">
+      <div class="container">
+        <h2 id="why-title">Why sorting at home matters</h2>
+        <p>The Philippines&rsquo; Ecological Solid Waste Management Act (Republic Act 9003) calls for segregation at source, which means sorting where the waste is first made: your home.</p>
+        <ul class="card-grid">
+          <li class="card"><h3>Less goes to the dump</h3><p>Food scraps and recyclables sorted out early reduce what the collector has to haul away.</p></li>
+          <li class="card card--sky"><h3>Cleaner streets and waterways</h3><p>Waste that is separated and collected on schedule is less likely to end up in canals and rivers.</p></li>
+          <li class="card card--bark"><h3>Materials get a second life</h3><p>Clean paper, metal, glass, and plastic can be made into new products instead of new raw materials.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="steps-title">
+      <div class="container two-col">
+        <div>
+          <h2 id="steps-title">Start in three steps</h2>
+          <p>You do not need special equipment. Three containers and a routine are enough.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Separate at home</h3><p>Keep one container each for food scraps, recyclables, and residual waste.</p></li>
+          <li><h3>Keep it clean and dry</h3><p>Rinse bottles and cans. Wet or greasy paper is harder to recycle.</p></li>
+          <li><h3>Put it out on the right day</h3><p>Each waste type has its own collection day. Check the schedule page.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="explore-title">
+      <div class="container">
+        <h2 id="explore-title">Find what you need</h2>
+        <ul class="card-grid">
+          <li class="card"><h3>Sort your waste</h3><p>See what belongs in each of the four bins and test yourself with a short quiz.</p><a class="card-link" href="assets/pages/segregation.html">Open the sorting guide</a></li>
+          <li class="card card--sky"><h3>Learn</h3><p>The 3Rs, how long common items last in nature, and answers to common questions.</p><a class="card-link" href="assets/pages/awareness.html">Open the learning page</a></li>
+          <li class="card card--bark"><h3>Schedule</h3><p>Weekly collection days, special waste drop-off, and upcoming community activities.</p><a class="card-link" href="assets/pages/schedule.html">Open the schedule</a></li>
+          <li class="card card--alert"><h3>Contact</h3><p>Ask a question or suggest an improvement using the demo form.</p><a class="card-link" href="assets/pages/contact.html">Open the contact page</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="pledge-title">
+      <div class="container">
+        <h2 id="pledge-title">Make your pledge</h2>
+        <p>Tick the actions you will try this week. The counter updates as you choose.</p>
+        <!-- CSS counter: every ticked checkbox adds 1 to the "done" counter shown below. -->
+        <div class="pledge">
+          <ul>
+            <li><input type="checkbox" id="pl1"><label for="pl1">Use a reusable bag when shopping</label></li>
+            <li><input type="checkbox" id="pl2"><label for="pl2">Rinse and dry bottles and cans before sorting</label></li>
+            <li><input type="checkbox" id="pl3"><label for="pl3">Keep food scraps separate from other trash</label></li>
+            <li><input type="checkbox" id="pl4"><label for="pl4">Bring my own water bottle</label></li>
+            <li><input type="checkbox" id="pl5"><label for="pl5">Check the collection schedule before putting waste out</label></li>
+          </ul>
+          <p class="pledge-count" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>GreenSort</h2>
+        <p>A hypothetical community guide to waste segregation, made as an ITE 10 final project at Caraga State University, CCIS. It is not an official barangay or government website.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Pages</h2>
+        <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="assets/pages/segregation.html">Sort your waste</a></li>
+        <li><a href="assets/pages/awareness.html">Learn</a></li>
+        <li><a href="assets/pages/schedule.html">Schedule</a></li>
+        <li><a href="assets/pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li>Illustrations: original SVG drawings by the project team</li>
+          <li>Fonts: system fonts only</li>
+          <li><a href="assets/pages/contact.html#credits">Full acknowledgments</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

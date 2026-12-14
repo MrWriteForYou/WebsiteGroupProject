@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sort your waste | GreenSort</title>
+  <meta name="description" content="Learn what goes in the biodegradable, recyclable, residual, and special waste bins, then test yourself with a short quiz.">
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <!-- Skip link: lets keyboard users jump past the menu to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html"><img src="../images/logo.svg" alt="">GreenSort</a>
+
+      <!-- CSS-only mobile menu: ticking this checkbox shows the nav on small screens. -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the navigation menu">
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">Menu</label>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="segregation.html" aria-current="page">Sort your waste</a></li>
+        <li><a href="awareness.html">Learn</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-title">
+      <div class="container page-title-inner">
+        <img src="../images/earth.svg" alt="">
+        <div>
+          <h1>Sort your waste</h1>
+          <p>Choose a bin to see what goes in, what stays out, and one tip.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="bins-title">
+      <div class="container">
+        <h2 id="bins-title">The four bins</h2>
+        <p class="note">This color coding is a sample used for this hypothetical community. Colors used by your own barangay or city may differ, so follow local rules.</p>
+
+        <!-- CSS-only tabs: the radio that is checked decides which panel is shown. -->
+        <div class="tabs" role="radiogroup" aria-label="Choose a bin">
+          <input type="radio" name="bin" id="tab-bio" class="tab-input" checked>
+          <input type="radio" name="bin" id="tab-rec" class="tab-input">
+          <input type="radio" name="bin" id="tab-res" class="tab-input">
+          <input type="radio" name="bin" id="tab-spe" class="tab-input">
+          <div class="tab-labels">
+            <label for="tab-bio">Biodegradable</label>
+            <label for="tab-rec">Recyclable</label>
+            <label for="tab-res">Residual</label>
+            <label for="tab-spe">Special</label>
+          </div>
+
+          <div class="panels">
+            <article class="panel panel-bio">
+              <img src="../images/bin-bio.svg" alt="Green bin with a leaf symbol">
+              <div>
+                <h3>Biodegradable (green, leaf symbol)</h3>
+                <div class="do-dont">
+                  <div><h4>Goes in</h4><ul><li>Fruit and vegetable peels</li><li>Leftover food and eggshells</li><li>Dried leaves and grass</li></ul></div>
+                  <div><h4>Stays out</h4><ul><li>Plastic, even if labeled &ldquo;compostable&rdquo;</li><li>Oil in large amounts</li><li>Diapers</li></ul></div>
+                </div>
+                <p><strong>Tip:</strong> drain liquids first. Drier scraps smell less and are easier to compost.</p>
+              </div>
+            </article>
+
+            <article class="panel panel-rec">
+              <img src="../images/bin-recyclable.svg" alt="Blue bin with a circular arrow symbol">
+              <div>
+                <h3>Recyclable (blue, circular arrow symbol)</h3>
+                <div class="do-dont">
+                  <div><h4>Goes in</h4><ul><li>Clean paper and cardboard</li><li>Plastic bottles and containers</li><li>Glass jars and metal cans</li></ul></div>
+                  <div><h4>Stays out</h4><ul><li>Greasy pizza boxes</li><li>Broken mirrors or ceramics</li><li>Candy and chip wrappers</li></ul></div>
+                </div>
+                <p><strong>Tip:</strong> flatten boxes and crush bottles to save space.</p>
+              </div>
+            </article>
+
+            <article class="panel panel-res">
+              <img src="../images/bin-residual.svg" alt="Grey bin with a diamond symbol">
+              <div>
+                <h3>Residual (grey, diamond symbol)</h3>
+                <div class="do-dont">
+                  <div><h4>Goes in</h4><ul><li>Candy and snack wrappers</li><li>Used tissue and sachets</li><li>Cigarette butts</li></ul></div>
+                  <div><h4>Stays out</h4><ul><li>Food scraps</li><li>Clean recyclables</li><li>Batteries and electronics</li></ul></div>
+                </div>
+                <p><strong>Tip:</strong> this bin should be the smallest. If it fills fast, check the other bins first.</p>
+              </div>
+            </article>
+
+            <article class="panel panel-spe">
+              <img src="../images/bin-special.svg" alt="Red bin with a warning triangle">
+              <div>
+                <h3>Special waste (red, warning triangle symbol)</h3>
+                <div class="do-dont">
+                  <div><h4>Goes in</h4><ul><li>Used batteries</li><li>Broken light bulbs and tubes</li><li>Old electronics and medicine packs</li></ul></div>
+                  <div><h4>Stays out</h4><ul><li>Everyday household trash</li><li>Liquids in open containers</li></ul></div>
+                </div>
+                <p><strong>Tip:</strong> store these in a closed box at home and bring them on the special drop-off day shown on the schedule page.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="quiz-title">
+      <div class="container">
+        <h2 id="quiz-title">Quick quiz</h2>
+        <p>Pick an answer to see instant feedback. You can change your answer at any time.</p>
+
+        <fieldset class="quiz-item">
+          <legend>1. Where does a used tea bag go?</legend>
+          <div class="option"><input type="radio" name="q1" id="q1a" class="is-right"><label for="q1a">Biodegradable</label></div>
+          <div class="option"><input type="radio" name="q1" id="q1b" class="is-wrong"><label for="q1b">Recyclable</label></div>
+          <div class="option"><input type="radio" name="q1" id="q1c" class="is-wrong"><label for="q1c">Special</label></div>
+          <p class="feedback feedback-right" role="status">Correct. Tea leaves rot naturally.</p>
+          <p class="feedback feedback-wrong" role="status">Not quite. Tea leaves are food waste, so they belong in the biodegradable bin.</p>
+        </fieldset>
+
+        <fieldset class="quiz-item">
+          <legend>2. Where does a clean, dry glass jar go?</legend>
+          <div class="option"><input type="radio" name="q2" id="q2a" class="is-wrong"><label for="q2a">Residual</label></div>
+          <div class="option"><input type="radio" name="q2" id="q2b" class="is-right"><label for="q2b">Recyclable</label></div>
+          <div class="option"><input type="radio" name="q2" id="q2c" class="is-wrong"><label for="q2c">Biodegradable</label></div>
+          <p class="feedback feedback-right" role="status">Correct. Clean glass can be recycled many times.</p>
+          <p class="feedback feedback-wrong" role="status">Not quite. Clean glass goes in the recyclable bin.</p>
+        </fieldset>
+
+        <fieldset class="quiz-item">
+          <legend>3. Where does a used battery go?</legend>
+          <div class="option"><input type="radio" name="q3" id="q3a" class="is-wrong"><label for="q3a">Residual</label></div>
+          <div class="option"><input type="radio" name="q3" id="q3b" class="is-wrong"><label for="q3b">Recyclable</label></div>
+          <div class="option"><input type="radio" name="q3" id="q3c" class="is-right"><label for="q3c">Special waste drop-off</label></div>
+          <p class="feedback feedback-right" role="status">Correct. Batteries contain materials that should not end up in regular trash.</p>
+          <p class="feedback feedback-wrong" role="status">Not quite. Batteries are special waste and need a drop-off day.</p>
+        </fieldset>
+
+        <p><a class="button button--solid" href="schedule.html">Check the drop-off day</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>GreenSort</h2>
+        <p>A hypothetical community guide to waste segregation, made as an ITE 10 final project at Caraga State University, CCIS. It is not an official barangay or government website.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Pages</h2>
+        <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="segregation.html" aria-current="page">Sort your waste</a></li>
+        <li><a href="awareness.html">Learn</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li>Illustrations: original SVG drawings by the project team</li>
+          <li>Fonts: system fonts only</li>
+          <li><a href="contact.html#credits">Full acknowledgments</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

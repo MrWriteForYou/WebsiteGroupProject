@@ -1,0 +1,333 @@
+/* =====================================================================
+   GreenSort - style.css  (ITE 10 Final Project: waste segregation guide)
+   Plain CSS only. No frameworks, no JavaScript.
+   Sections: 1 Tokens | 2 Base | 3 Layout helpers | 4 Header & nav |
+             5 Hero & picker | 6 Cards & steps | 7 Tabs | 8 Quiz |
+             9 Pledge | 10 Accordion & table | 11 Form | 12 Footer |
+             13 Responsive breakpoints | 14 Accessibility & print
+   ===================================================================== */
+
+/* ---------- 1. DESIGN TOKENS ----------
+   Custom properties act like constants: change a colour here and it
+   updates everywhere (similar to #define in C). */
+:root {
+  --pine: #123524;      /* darkest green: header, footer, headings */
+  --fern: #2f6b3f;      /* main action colour */
+  --leaf: #dcebd3;      /* soft green section background */
+  --paper: #f3f5ef;     /* page background */
+  --ink: #1d2a22;       /* body text */
+  --muted: #46564b;     /* secondary text */
+  --marigold: #f2b705;  /* highlight on dark backgrounds */
+  --sky: #1d5c8c;       /* links */
+  --focus: #0b3d91;     /* keyboard focus ring on light backgrounds */
+  --alert: #a63d2f;     /* warnings and errors */
+
+  /* One colour per bin. Each bin also has its own SHAPE and TEXT label,
+     so colour is never the only way to tell them apart. */
+  --bin-bio: #2f6b3f;
+  --bin-rec: #1d5c8c;
+  --bin-res: #4a4f55;
+  --bin-spe: #a63d2f;
+
+  --radius: 0.5rem;
+  --max-width: 68rem;
+}
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; } /* padding/border stay inside width */
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: 1rem/1.65 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* Images never overflow their container (needed for the 375px test). */
+img { max-width: 100%; height: auto; display: block; }
+
+/* Headings use a slab serif that echoes stencilled labels on bins. */
+h1, h2, h3 {
+  font-family: Rockwell, "Roboto Slab", "Rockwell Nova", Georgia, serif;
+  line-height: 1.2;
+  color: var(--pine);
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); }   /* clamp(min, fluid, max) */
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1em; max-width: 70ch; }        /* keeps lines readable */
+ul, ol { margin: 0 0 1em; padding-left: 1.25rem; }
+
+a { color: var(--sky); text-underline-offset: 0.2em; }
+a:hover { color: var(--pine); text-decoration-thickness: 3px; }
+
+/* Visible keyboard focus for every interactive element. */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- 3. LAYOUT HELPERS ---------- */
+/* .container centres content and caps its width; the 2rem keeps side gaps on phones. */
+.container { width: min(100% - 2rem, var(--max-width)); margin-inline: auto; }
+
+.section { padding: 3rem 0; }
+.section--tint { background: var(--leaf); }
+.section--dark { background: var(--pine); color: #fff; }
+.section--dark h2, .section--dark h3 { color: #fff; }
+.section--dark a { color: var(--marigold); }
+
+/* Page title strip used on inner pages. */
+.page-title { background: var(--pine); color: #fff; padding: 2.5rem 0; }
+.page-title h1 { color: #fff; margin-bottom: 0.25em; }
+.page-title p { margin: 0; color: #e3efe5; }
+.page-title-inner { display: flex; align-items: center; gap: 1.5rem; }
+.page-title-inner img { width: 5rem; flex-shrink: 0; }
+
+/* Buttons are real links/buttons so they work with keyboard and screen readers. */
+.button {
+  display: inline-block; padding: 0.75rem 1.25rem; min-height: 2.75rem; /* big touch target */
+  background: var(--marigold); color: var(--pine); font-weight: 700;
+  border: 2px solid var(--marigold); border-radius: var(--radius);
+  text-decoration: none; cursor: pointer; font-family: inherit; font-size: 1rem;
+}
+.button:hover { background: #fff; color: var(--pine); border-color: #fff; }
+.button--outline { background: transparent; color: #fff; border-color: #fff; }
+.button--outline:hover { background: #fff; color: var(--pine); }
+.button--solid { background: var(--fern); color: #fff; border-color: var(--fern); }
+.button--solid:hover { background: var(--pine); color: #fff; border-color: var(--pine); }
+.button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+/* Note box: used for "hypothetical content" disclaimers. */
+.note { border-left: 6px solid var(--marigold); background: #fff; padding: 0.75rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; max-width: 70ch; }
+
+/* ---------- 4. HEADER & NAVIGATION ---------- */
+/* "Skip to content" link: hidden until a keyboard user tabs to it. */
+.skip-link { position: absolute; left: 0.5rem; top: -4rem; background: var(--marigold); color: var(--pine); padding: 0.75rem 1rem; z-index: 20; font-weight: 700; }
+.skip-link:focus { top: 0.5rem; }
+
+.site-header { background: var(--pine); color: #fff; position: sticky; top: 0; z-index: 10; }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0; }
+
+.brand { display: flex; align-items: center; gap: 0.6rem; color: #fff; text-decoration: none; font-family: Rockwell, "Roboto Slab", Georgia, serif; font-size: 1.4rem; font-weight: 700; }
+.brand img { width: 2.25rem; height: 2.25rem; }
+.brand:hover { color: var(--marigold); }
+
+.site-header :focus-visible { outline-color: var(--marigold); } /* focus colour that shows on dark green */
+
+/* Mobile menu uses a hidden checkbox + label (CSS-only toggle).
+   The checkbox stays focusable, so keyboard users can open the menu with Space. */
+.nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.nav-toggle-label { display: inline-block; padding: 0.6rem 1rem; border: 2px solid #fff; border-radius: var(--radius); font-weight: 600; cursor: pointer; }
+.nav-toggle:focus-visible + .nav-toggle-label { outline: 3px solid var(--marigold); outline-offset: 3px; }
+.nav-toggle:checked + .nav-toggle-label { background: #fff; color: var(--pine); }
+
+.site-nav { display: none; width: 100%; }               /* closed by default on phones */
+.nav-toggle:checked ~ .site-nav { display: block; }     /* checkbox ticked = menu opens */
+.site-nav ul { list-style: none; margin: 0; padding: 0.5rem 0 0.75rem; }
+.site-nav a { display: block; padding: 0.75rem 0.5rem; color: #fff; text-decoration: none; border-bottom: 3px solid transparent; min-height: 2.75rem; }
+.site-nav a:hover { color: var(--marigold); }
+/* Current page is marked by an underline AND bold text, not colour alone. */
+.site-nav a[aria-current="page"] { font-weight: 700; border-bottom-color: var(--marigold); }
+
+/* ---------- 5. HERO & "WHERE DOES IT GO?" PICKER ---------- */
+.hero { background: var(--pine); color: #fff; padding: 3rem 0 3.5rem; }
+.hero h1 { color: #fff; }
+.hero-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; } /* one column on phones */
+.hero-text p { color: #e3efe5; font-size: 1.1rem; }
+
+.picker { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 1.25rem; border-top: 8px solid var(--marigold); }
+.picker fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.picker legend { font-family: Rockwell, "Roboto Slab", Georgia, serif; font-weight: 700; font-size: 1.25rem; color: var(--pine); margin-bottom: 0.75rem; padding: 0; }
+
+.choice-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.choice { position: relative; }
+/* The real radio sits invisibly on top of its label so the whole tile is clickable AND focusable. */
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice label { display: block; padding: 0.75rem 0.5rem; text-align: center; font-weight: 600; border: 2px solid var(--fern); border-radius: var(--radius); color: var(--pine); min-height: 3.25rem; }
+.choice input:checked + label { background: var(--fern); color: #fff; }
+.choice input:checked + label::before { content: "\2713\00a0"; }   /* check mark = non-colour selected cue */
+.choice input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* Answers are hidden until the matching radio is chosen (uses :has()). */
+.answer-area { margin-top: 1rem; min-height: 8rem; }
+.answer { display: none; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--paper); border-radius: var(--radius); }
+.answer img { width: 4.5rem; flex-shrink: 0; }
+.answer p { margin: 0; }
+.picker:not(:has(input:checked)) .answer-default { display: flex; }
+.picker:has(#item-peel:checked) .answer-bio,
+.picker:has(#item-bottle:checked) .answer-rec,
+.picker:has(#item-wrapper:checked) .answer-res,
+.picker:has(#item-battery:checked) .answer-spe { display: flex; }
+
+/* ---------- 6. CARDS & STEPS ---------- */
+/* auto-fit grid: as many columns as fit, each at least 16rem wide.
+   This one rule reflows cards from 1 column (phone) to 4 (desktop). */
+.card-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 0; padding: 0; list-style: none; }
+.card { background: #fff; border-radius: var(--radius); padding: 1.25rem; border-top: 6px solid var(--fern); display: flex; flex-direction: column; }
+.card h3 { margin-bottom: 0.4em; }
+.card p:last-child { margin-bottom: 0; }
+.card .card-link { margin-top: auto; font-weight: 700; }   /* pushes the link to the card bottom */
+.card--sky { border-top-color: var(--sky); }
+.card--bark { border-top-color: #6b4423; }
+.card--alert { border-top-color: var(--alert); }
+
+/* Numbered steps: this IS a real sequence, so numbers carry meaning. */
+.steps { list-style: none; counter-reset: step; padding: 0; display: grid; gap: 1rem; }
+.steps li { counter-increment: step; position: relative; padding-left: 3.25rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--fern); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.steps h3 { margin-bottom: 0.2em; }
+.steps p { margin: 0; }
+
+.two-col { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+
+/* ---------- 7. BIN TABS (CSS-only, radio buttons) ---------- */
+.tabs { position: relative; }
+.tab-input { position: absolute; opacity: 0; width: 1px; height: 1px; } /* hidden but focusable: arrow keys switch tabs */
+.tab-labels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
+.tab-labels label { padding: 0.75rem 0.5rem; text-align: center; font-weight: 700; background: #fff; border: 2px solid var(--pine); border-radius: var(--radius); cursor: pointer; color: var(--pine); min-height: 3.25rem; }
+.tab-labels label:hover { background: var(--leaf); }
+
+/* Selected tab: dark fill + check mark. One selector list per tab id. */
+#tab-bio:checked ~ .tab-labels label[for="tab-bio"],
+#tab-rec:checked ~ .tab-labels label[for="tab-rec"],
+#tab-res:checked ~ .tab-labels label[for="tab-res"],
+#tab-spe:checked ~ .tab-labels label[for="tab-spe"] { background: var(--pine); color: #fff; }
+#tab-bio:checked ~ .tab-labels label[for="tab-bio"]::before,
+#tab-rec:checked ~ .tab-labels label[for="tab-rec"]::before,
+#tab-res:checked ~ .tab-labels label[for="tab-res"]::before,
+#tab-spe:checked ~ .tab-labels label[for="tab-spe"]::before { content: "\2713\00a0"; }
+
+/* Keyboard focus shows on the matching label. */
+#tab-bio:focus-visible ~ .tab-labels label[for="tab-bio"],
+#tab-rec:focus-visible ~ .tab-labels label[for="tab-rec"],
+#tab-res:focus-visible ~ .tab-labels label[for="tab-res"],
+#tab-spe:focus-visible ~ .tab-labels label[for="tab-spe"] { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.panel { display: none; background: #fff; border-radius: var(--radius); padding: 1.25rem; border-left: 10px solid var(--fern); grid-template-columns: 1fr; gap: 1.25rem; }
+#tab-bio:checked ~ .panels .panel-bio,
+#tab-rec:checked ~ .panels .panel-rec,
+#tab-res:checked ~ .panels .panel-res,
+#tab-spe:checked ~ .panels .panel-spe { display: grid; }
+.panel-bio { border-left-color: var(--bin-bio); }
+.panel-rec { border-left-color: var(--bin-rec); }
+.panel-res { border-left-color: var(--bin-res); }
+.panel-spe { border-left-color: var(--bin-spe); }
+.panel img { width: 7rem; }
+.panel h3 { margin-top: 0; }
+.do-dont { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.do-dont h4 { margin: 0 0 0.25em; font-size: 1.05rem; }
+
+/* ---------- 8. QUIZ (radio + :has) ---------- */
+.quiz-item { background: #fff; border: 0; border-radius: var(--radius); padding: 1.25rem; margin: 0 0 1rem; }
+.quiz-item legend { font-weight: 700; padding: 0; margin-bottom: 0.5rem; float: left; width: 100%; } /* float makes legend wrap like normal text */
+.quiz-item .option { clear: both; display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; }
+.quiz-item input[type="radio"], .pledge input[type="checkbox"], .form-check input { width: 1.4rem; height: 1.4rem; accent-color: var(--fern); flex-shrink: 0; }
+.quiz-item label { cursor: pointer; }
+.feedback { display: none; clear: both; margin: 0.75rem 0 0; padding: 0.6rem 0.9rem; border-radius: var(--radius); font-weight: 600; }
+.feedback-right { background: #e1f1d9; border-left: 6px solid var(--fern); }
+.feedback-wrong { background: #fbe4df; border-left: 6px solid var(--alert); }
+.quiz-item:has(.is-right:checked) .feedback-right { display: block; }
+.quiz-item:has(.is-wrong:checked) .feedback-wrong { display: block; }
+
+/* ---------- 9. PLEDGE (CSS counter) ---------- */
+.pledge { counter-reset: done; background: #fff; border-radius: var(--radius); padding: 1.25rem; }
+.pledge ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+.pledge li { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; }
+.pledge input:checked { counter-increment: done; }          /* +1 for every ticked box */
+.pledge-count { font-weight: 700; color: var(--pine); margin: 0; }
+.pledge-count::after { content: counter(done) " of 5 actions chosen"; }
+
+/* ---------- 10. ACCORDION & TABLE ---------- */
+details { background: #fff; border-radius: var(--radius); margin-bottom: 0.75rem; border-left: 6px solid var(--fern); }
+summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 700; min-height: 2.75rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.4rem; line-height: 1; }  /* + / - tells the state without colour */
+details[open] summary::after { content: "\2212"; }
+details > :not(summary) { padding: 0 1.25rem; }
+details > p:last-child { padding-bottom: 1rem; margin-bottom: 0; }
+
+/* Wrapper lets wide tables scroll sideways inside themselves, never the whole page. */
+.table-wrap { overflow-x: auto; background: #fff; border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; min-width: 28rem; }
+caption { text-align: left; padding: 1rem; font-weight: 700; color: var(--pine); }
+th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #c9d3cb; vertical-align: top; }
+thead th { background: var(--pine); color: #fff; }
+tbody th { font-weight: 700; }
+tbody tr:nth-child(even) { background: #f3f8ef; }  /* zebra rows help scanning */
+
+.event-list { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.event-list li { background: #fff; border-radius: var(--radius); padding: 1rem 1.25rem; border-left: 6px solid var(--sky); }
+.event-list time { font-weight: 700; color: var(--sky); display: block; }
+
+/* ---------- 11. FORM ---------- */
+.form { background: #fff; border-radius: var(--radius); padding: 1.25rem; display: grid; gap: 1rem; }
+.form-field label { display: block; font-weight: 700; margin-bottom: 0.25rem; }
+.form-field .hint { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 0.25rem; }
+.form input[type="text"], .form input[type="email"], .form select, .form textarea {
+  width: 100%; padding: 0.7rem; font: inherit; color: var(--ink);
+  border: 2px solid #4d5d52; border-radius: var(--radius); background: #fff;
+}
+.form textarea { min-height: 8rem; resize: vertical; }
+/* Invalid fields get a thicker red border AND the text hint stays visible. */
+.form input:user-invalid, .form textarea:user-invalid, .form select:user-invalid { border-color: var(--alert); border-width: 4px; }
+.form-check { display: flex; gap: 0.6rem; align-items: flex-start; }
+
+/* ---------- 12. FOOTER ---------- */
+.site-footer { background: var(--pine); color: #e3efe5; padding: 2rem 0; }
+.site-footer a { color: var(--marigold); }
+.site-footer :focus-visible { outline-color: var(--marigold); }
+.footer-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+.site-footer h2 { color: #fff; font-size: 1.15rem; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { padding: 0.25rem 0; }
+.footer-small { font-size: 0.9rem; margin: 1.5rem 0 0; }
+
+/* ---------- 13. RESPONSIVE BREAKPOINTS ----------
+   Mobile-first: the rules above are the phone layout (375px).
+   min-width queries then ADD columns as the screen grows. */
+
+/* Tablet and up (768px+): inline navigation, two-column layouts. */
+@media (min-width: 48rem) {
+  .nav-toggle-label { display: none; }
+  .site-nav { display: block; width: auto; }       /* menu always visible */
+  .site-nav ul { display: flex; gap: 0.25rem; padding: 0; }
+  .site-nav a { padding: 0.75rem 0.9rem; }
+
+  .hero-grid { grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+  .two-col { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+  .tab-labels { grid-template-columns: repeat(4, 1fr); }
+  .panel { grid-template-columns: auto 1fr; }
+  .do-dont { grid-template-columns: 1fr 1fr; }
+}
+
+/* Desktop (1280px+ and wide tablets): more breathing room. */
+@media (min-width: 64rem) {
+  .section { padding: 4rem 0; }
+  .hero { padding: 4.5rem 0; }
+  .choice-list { grid-template-columns: repeat(4, 1fr); }
+  .choice label { padding: 0.75rem 0.25rem; font-size: 0.95rem; }
+}
+
+/* Very small phones: stack the page-title icon above the text. */
+@media (max-width: 30rem) {
+  .page-title-inner { flex-direction: column; align-items: flex-start; }
+  .answer { flex-direction: column; text-align: center; }
+}
+
+/* ---------- 14. ACCESSIBILITY & PRINT ---------- */
+/* Respect people who turn off animations in their system settings. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Printing: drop navigation and backgrounds to save ink. */
+@media print {
+  .site-header, .site-footer, .skip-link, .button-row { display: none; }
+  body { background: #fff; }
+  .hero, .page-title, .section--dark { background: #fff; color: #000; }
+  .hero h1, .page-title h1 { color: #000; }
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact and credits | GreenSort</title>
+  <meta name="description" content="Contact form (demo), sample contact details, and acknowledgments for the GreenSort project.">
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <!-- Skip link: lets keyboard users jump past the menu to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html"><img src="../images/logo.svg" alt="">GreenSort</a>
+
+      <!-- CSS-only mobile menu: ticking this checkbox shows the nav on small screens. -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the navigation menu">
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">Menu</label>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="segregation.html">Sort your waste</a></li>
+        <li><a href="awareness.html">Learn</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-title">
+      <div class="container page-title-inner">
+        <img src="../images/earth.svg" alt="">
+        <div>
+          <h1>Contact and credits</h1>
+          <p>Send a question or suggestion, or read how this site was made.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="form-title">
+      <div class="container two-col">
+        <div>
+          <h2 id="form-title">Ask a question</h2>
+          <p class="note">This is a demo form. Nothing is sent or stored, because this site has no server. Please do not enter private information.</p>
+          <!-- Native browser validation: required, type="email", and minlength are checked before submit. -->
+          <form class="form" action="#" method="get">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <span class="hint" id="name-hint">Required. A nickname is fine.</span>
+              <input type="text" id="name" name="name" required autocomplete="name" aria-describedby="name-hint">
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <span class="hint" id="email-hint">Required. Example: name@example.com</span>
+              <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="email-hint">
+            </div>
+            <div class="form-field">
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic" required>
+                <option value="">Choose a topic</option>
+                <option>Collection schedule</option>
+                <option>Sorting question</option>
+                <option>Special waste drop-off</option>
+                <option>Website feedback</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="message">Message</label>
+              <span class="hint" id="message-hint">Required. At least 10 characters.</span>
+              <textarea id="message" name="message" required minlength="10" aria-describedby="message-hint"></textarea>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="agree" name="agree" required>
+              <label for="agree">I understand this demo form does not send my message.</label>
+            </div>
+            <button class="button button--solid" type="submit">Send demo message</button>
+          </form>
+        </div>
+
+        <div>
+          <h2>Sample contact details</h2>
+          <ul>
+            <li>Office: Barangay Hall, Sample Street (hypothetical)</li>
+            <li>Email: greensort.demo@example.com (placeholder)</li>
+            <li>Office hours: Monday to Friday, 8:00 AM to 5:00 PM (sample)</li>
+          </ul>
+          <h2 id="credits">Acknowledgments</h2>
+          <ul>
+            <li>Content is general educational information written for this project. Check local rules for official guidance.</li>
+            <li>Illustrations are original SVG drawings made for this project.</li>
+            <li>Republic Act 9003 (Ecological Solid Waste Management Act of 2000) is the basis of the segregation-at-source idea.</li>
+            <li>AI assistance was used to draft the starter code and comments. The team reviewed, tested, and revised it.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>GreenSort</h2>
+        <p>A hypothetical community guide to waste segregation, made as an ITE 10 final project at Caraga State University, CCIS. It is not an official barangay or government website.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Pages</h2>
+        <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="segregation.html">Sort your waste</a></li>
+        <li><a href="awareness.html">Learn</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li>Illustrations: original SVG drawings by the project team</li>
+          <li>Fonts: system fonts only</li>
+          <li><a href="contact.html#credits">Full acknowledgments</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
