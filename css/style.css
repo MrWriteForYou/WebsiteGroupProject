@@ -1,15 +1,13 @@
 /* =====================================================================
    GreenSort - style.css  (ITE 10 Final Project: waste segregation guide)
-   Plain CSS only. No frameworks, no JavaScript.
+   
    Sections: 1 Tokens | 2 Base | 3 Layout helpers | 4 Header & nav |
-             5 Hero & picker | 6 Cards & steps | 7 Tabs | 8 Quiz |
-             9 Pledge | 10 Accordion & table | 11 Form | 12 Footer |
-             13 Responsive breakpoints | 14 Accessibility & print
+             5 Hero & picker | 6 Cards & steps | 7 Tabs | 
+             8 Pledge | 9 Accordion & table | 10 Form | 11 Footer |
+             12 Responsive breakpoints | 13 Accessibility & print
    ===================================================================== */
 
-/* ---------- 1. DESIGN TOKENS ----------
-   Custom properties act like constants: change a colour here and it
-   updates everywhere (similar to #define in C). */
+/* ---------- 1. MGA COROLS ---------- */
 :root {
   --pine: #123524;      /* darkest green: header, footer, headings */
   --fern: #2f6b3f;      /* main action colour */
@@ -22,8 +20,7 @@
   --focus: #0b3d91;     /* keyboard focus ring on light backgrounds */
   --alert: #a63d2f;     /* warnings and errors */
 
-  /* One colour per bin. Each bin also has its own SHAPE and TEXT label,
-     so colour is never the only way to tell them apart. */
+  /* COLOR SA BASURAHAN */
   --bin-bio: #2f6b3f;
   --bin-rec: #1d5c8c;
   --bin-res: #4a4f55;
@@ -219,17 +216,7 @@ a:hover { color: var(--pine); text-decoration-thickness: 3px; }
 .do-dont { display: grid; gap: 1rem; grid-template-columns: 1fr; }
 .do-dont h4 { margin: 0 0 0.25em; font-size: 1.05rem; }
 
-/* ---------- 8. QUIZ (radio + :has) ---------- */
-.quiz-item { background: #fff; border: 0; border-radius: var(--radius); padding: 1.25rem; margin: 0 0 1rem; }
-.quiz-item legend { font-weight: 700; padding: 0; margin-bottom: 0.5rem; float: left; width: 100%; } /* float makes legend wrap like normal text */
-.quiz-item .option { clear: both; display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; }
-.quiz-item input[type="radio"], .pledge input[type="checkbox"], .form-check input { width: 1.4rem; height: 1.4rem; accent-color: var(--fern); flex-shrink: 0; }
-.quiz-item label { cursor: pointer; }
-.feedback { display: none; clear: both; margin: 0.75rem 0 0; padding: 0.6rem 0.9rem; border-radius: var(--radius); font-weight: 600; }
-.feedback-right { background: #e1f1d9; border-left: 6px solid var(--fern); }
-.feedback-wrong { background: #fbe4df; border-left: 6px solid var(--alert); }
-.quiz-item:has(.is-right:checked) .feedback-right { display: block; }
-.quiz-item:has(.is-wrong:checked) .feedback-wrong { display: block; }
+
 
 /* ---------- 9. PLEDGE (CSS counter) ---------- */
 .pledge { counter-reset: done; background: #fff; border-radius: var(--radius); padding: 1.25rem; }

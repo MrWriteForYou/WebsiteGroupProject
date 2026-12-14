@@ -7,8 +7,8 @@
 ## Group members
 #### Leader and Requirements Analyst: Mico Ezekiel B. Avila
 #### HTML and Content Developer: Davidson A. Asuncion
-#### CSS and UI Developer: ______
-#### Responsive Design and Accessibility Developer: ______
+#### CSS and UI Developer: Kirby Lee F. Capilitan
+#### Responsive Design and Accessibility Developer: Raqhylle Yzza I. Arquion
 #### Testing and Documentation Lead: ______
 ---
 
