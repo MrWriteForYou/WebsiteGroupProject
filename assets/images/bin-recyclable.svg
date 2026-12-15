@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" role="img">
-  <title>Blue recyclable bin with a circular arrow symbol</title>
-  <rect x="16" y="30" width="88" height="14" rx="4" fill="#1d2a22"/>
-  <rect x="46" y="22" width="28" height="10" rx="4" fill="#1d2a22"/>
-  <path d="M24 46h72l-7 94H31z" fill="#1d5c8c"/>
-  <path d="M24 46h72l-1 12H25z" fill="#000" opacity=".15"/>
-  <path d="M83 96A23 23 0 1 1 72 74" fill="none" stroke="#fff" stroke-width="7"/><path d="M62 64L82 70L70 88Z" fill="#fff"/>
-</svg>

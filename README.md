@@ -9,7 +9,7 @@
 #### HTML and Content Developer: Davidson A. Asuncion
 #### CSS and UI Developer: Kirby Lee F. Capilitan
 #### Responsive Design and Accessibility Developer: Raqhylle Yzza I. Arquion
-#### Testing and Documentation Lead: ______
+#### Testing and Documentation Lead: John Oliver Casasos
 ---
 
 ## How to open
