@@ -29,5 +29,5 @@ HTML and CSS are the only used languages. No JavaScript, frameworks, or template
 https://.github.io/
 
 ## Acknowledgments
-- All illustrations are original SVGs.
+- All illustrations are made by one of our members.
 - AI tools were used strictly as a development guide; team members reviewed, modified, or retained the generated suggestions based on their respective roles.
