@@ -262,14 +262,30 @@ tbody tr:nth-child(even) { background: #f3f8ef; }  /* zebra rows help scanning *
 .form-check { display: flex; gap: 0.6rem; align-items: flex-start; }
 
 /* ---------- 12. FOOTER ---------- */
-.site-footer { background: var(--pine); color: #e3efe5; padding: 2rem 0; }
-.site-footer a { color: var(--marigold); }
-.site-footer :focus-visible { outline-color: var(--marigold); }
-.footer-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
-.site-footer h2 { color: #fff; font-size: 1.15rem; }
-.site-footer ul { list-style: none; padding: 0; margin: 0; }
-.site-footer li { padding: 0.25rem 0; }
-.footer-small { font-size: 0.9rem; margin: 1.5rem 0 0; }
+.site-footer { 
+  background: var(--pine); color: #e3efe5; padding: 2rem 0; 
+}
+.site-footer a { 
+  color: var(--marigold); 
+}
+.site-footer :focus-visible { 
+  outline-color: var(--marigold); 
+}
+.footer-grid { 
+  display: grid; gap: 1.5rem; grid-template-columns: 1fr; 
+}
+.site-footer h2 { 
+  color: #fff; font-size: 1.15rem; 
+}
+.site-footer ul { 
+  list-style: none; padding: 0; margin: 0; 
+}
+.site-footer li { 
+  padding: 0.25rem 0; 
+}
+.footer-small { 
+  font-size: 0.9rem; margin: 1.5rem 0 0; 
+}
 
 /* ---------- 13. RESPONSIVE BREAKPOINTS ----------
    Mobile-first: the rules above are the phone layout (375px).
