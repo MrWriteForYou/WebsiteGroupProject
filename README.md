@@ -26,7 +26,7 @@ assets/pages/       segregation, awareness, schedule, contact
 HTML and CSS are the only used languages. No JavaScript, frameworks, or templates. Interactive parts (mobile menu, bin tabs, quiz, item picker, pledge counter, FAQ) use CSS  and the HTML \<details\> element.
 
 ### Live website
-https://.github.io/
+https://mrwriteforyou.github.io/WebsiteGroupProject/
 
 ## Acknowledgments
 - All illustrations are made by one of our members.
