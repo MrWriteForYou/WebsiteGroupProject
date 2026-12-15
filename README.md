@@ -1,4 +1,4 @@
-## GreenSort: Waste Segregation and Environmental Awareness
+## Segre-gate: Waste Segregation and Environmental Awareness
 #### A community website made as a requirement for ITE 10 Final Group Project (Caraga State University, CCIS). It is not an official barangay or government site. Schedules and contact details are samples.
 ---
 ### Purpose
@@ -23,7 +23,7 @@ assets/pages/       segregation, awareness, schedule, contact
 ```
 
 ## Technologies
-HTML and CSS are the only used languages. No JavaScript, frameworks, or templates. Interactive parts (mobile menu, bin tabs, quiz, item picker, pledge counter, FAQ) use CSS  and the HTML \<details\> element.
+HTML and CSS are the only used languages. No JavaScript, frameworks, or templates. Interactive parts (mobile menu, bin tabs, item picker, pledge counter, FAQ) use CSS  and the HTML \<details\> element.
 
 ### Live website
 https://mrwriteforyou.github.io/WebsiteGroupProject/
