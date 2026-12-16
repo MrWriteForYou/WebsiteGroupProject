@@ -30,4 +30,4 @@ https://mrwriteforyou.github.io/WebsiteGroupProject/
 
 ## Acknowledgments
 - All illustrations are made by Raqhylle Arquion.
-- AI tools were used strictly as a development guide only which the  team members reviewed, modified, or retained the generated suggestions based on their respective roles.
+- AI tools were used strictly as a development guide, which the  team members reviewed, modified, or retained the generated suggestions based on their respective roles.
